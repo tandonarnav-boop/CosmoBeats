@@ -23,3 +23,10 @@ nav .active svg{color:var(--accent)}
 .actions{gap:9px}
 .actions .glass{margin-right:8px}
 
+[hidden]{display:none!important}
+.planet{position:absolute;top:0;left:0;z-index:2;padding:5px 9px;font:550 11px var(--display);letter-spacing:1.9px;text-transform:uppercase;text-shadow:0 1px 6px #03010f,0 0 9px #03010f;color:#f6f2ff}
+.planet:after{content:"";position:absolute;width:1px;height:14px;top:100%;background:linear-gradient(#ffffff99,transparent)}
+.planet:hover{background:#66529780}
+.sheet{position:fixed;right:28px;top:110px;width:330px;border-radius:24px;padding:24px;z-index:5;max-height:calc(100dvh - 260px);overflow:auto}
+.sheet p{color:var(--muted);line-height:1.65}
+.sheet h2{font:600 24px var(--display);margin:0 0 15px}

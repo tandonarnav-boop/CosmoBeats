@@ -63,3 +63,56 @@ if(!process.argv[2]||process.argv[2]==='sky'){
  })
 }
 
+if(process.argv[2]!=='sky'){
+// Scan-convert public domain land polygons into a mask.
+const W=1024,H=512,mask=new Uint8Array(W*H)
+for(const {geometry} of JSON.parse(readFileSync('.local/land.json')).features){
+ const ring=geometry.coordinates[0].map(([x,y])=>[(x+180)/360*W,(90-y)/180*H])
+ for(let y=0;y<H;y++){
+ const edges=[]
+ for(let i=1;i<ring.length;i++){
+ const [x1,y1]=ring[i-1],[x2,y2]=ring[i]
+ if((y1>y)!=(y2>y))edges.push(x1+(x2-x1)*(y-y1)/(y2-y1))
+ }
+ edges.sort((a,b)=>a-b)
+ for(let j=0;j+1<edges.length;j+=2)mask.fill(1,y*W+Math.ceil(edges[j]),y*W+Math.ceil(edges[j+1]))
+ }
+}
+for(const name of ['earth','jupiter','saturn','mars','venus','mercury','neptune','uranus']){
+ const rock=name==='mercury'||name==='mars'
+ const pits=new Float32Array(W*H)
+ if(rock)for(let j=0;j<4500;j++){
+ let x=floor(random()*W),y=floor(random()*H),r=1+pow(random(),8)*18
+ for(let i=-floor(r);i<=r;i++)for(let k=-floor(r);k<=r;k++){
+ let d=sqrt(i*i+k*k)/r
+ if(d<1)pits[(y+i)*W+x+k]+=(d<.73?-.06:.05)+(i/r)*(d<.73?.18:-.21)
+ }
+ }
+ function sample(u,v,x,y){
+ const a=f(u*10,v*5),b=f(u*35+a,v*18,7,.63),c=f(u*110+b,v*54+a)
+ if(name==='earth'){
+ let land=mix([35,81,52],[203,166,100],a*2+b+1.1-abs(v-.48)*6)
+ let base=mask[x+y*W]?scale(land,.99+b+c):mix([8,34,92],[34,126,194],.5+a+.7*b)
+ let clouds=f(u*22+a*2,v*18+a*1.7,8,.7)+b*.4
+ return mix(base,[246,250,255],Math.max((abs(.5-v)-.39)*11+b,clouds*3.8-.12))
+ }
+ if(rock){
+ const l=.5+1.05*a+.76*b+.62*c+pits[y*W+x]+random()*.12
+ return name==='mars'?mix([72,24,18],[255,148,82],l):mix([56,51,52],[225,221,212],l)
+ }
+ const j=name==='jupiter',s=name==='saturn'
+ let y1=v+.009*sin(u*13+a*7)+(.012*b+.004*c)*(s?.23:1)
+ if(name==='venus')return mix([130,53,20],[255,236,176],.59+a+b+f(u*7,y1*80))
+ const dx=(u-.27)*2,dy=v-.61,r=sqrt(dx*dx+dy*dy*3)
+ if(j)y1+=exp(-r*r*96)*(.044*sin(r*59+1)+.005*c)
+ const band=n(12,y1*36)*.46+n(2,y1*135)*.27+n(33,y1*390)*.14+.09+.12*a
+ if(j){
+ let col=mix([151,79,49],[255,232,193],.23+.35*cos((y1-.5)*39)+band*.55+.48*b+.27*c)
+ return mix(col,[179,67,30],clamp((.081-r)*67)*(.75+sin(r*160)*.18+b))
+ }
+ if(s)return mix([144,99,66],[255,233,182],band+.14+.11*cos(y1*43)+.07*b)
+ return name==='uranus'?mix([44,155,186],[180,255,250],.35+band*.48+a*.36):mix([14,33,145],[68,163,255],.13+band*.66+a+.36*b)
+ }
+ bake(name,W,H,(u,v,x,y)=>u<.965?sample(u,v,x,y):mix(sample(u,v,x,y),sample(u-1,v,x,y),smooth((u-.965)/.035)))
+}
+}

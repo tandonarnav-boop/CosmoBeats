@@ -45,6 +45,7 @@ export function halo(color:string,solar=false){
  for(const [r,a] of (solar?[[0,1],[.158,1],[.17,.88],[.19,.55],[.24,.29],[.36,.13],[.6,.043],[1,0]]:[[0,.72],[.31,.58],[.34,.38],[.37,.15],[.46,.04],[.62,0],[1,0]]))grad.addColorStop(r,'rgba(255,255,255,'+a+')')
  ctx.fillStyle=grad;ctx.fillRect(0,0,512,512)
  const sprite=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(canvas),color,blending:T.AdditiveBlending,depthWrite:false}))
- sprite.scale.setScalar(solar?6:3)
+ sprite.scale.setScalar(solar?6.4:3.2)
+ sprite.material.transparent=true
  return sprite
 }

@@ -7,3 +7,6 @@ Resume from the last section, run npm ci if needed, npm run dev, then npm test a
 
 ## Phase 1 · Establish React shell and shader-based solar scene
 TypeScript passed. Added original mark, local fonts, procedural sky, corona and animated solar material. Direct Three.js keeps the render loop independent of React. Initial shell actions await wiring in later phases. Browser verification pending. Next add planets and camera.
+
+## Phase 2 · Render and explore all nine bodies with adaptive resolution
+Added procedural maps, shaded planets, rings with shadows, moving stars and nebulae, orbit controls and focus transitions. Type check passed. Inspected Chrome at 1440×900, corrected font imports, moved Venus away from the Sun and reduced ring aliasing. Orbits are stylized and can overlap in projection. Next wire the player and analysis. Mobile layout, fallback and performance checks pending.
