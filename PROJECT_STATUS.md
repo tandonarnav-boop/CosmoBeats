@@ -10,3 +10,6 @@ TypeScript passed. Added original mark, local fonts, procedural sky, corona and 
 
 ## Phase 2 · Render and explore all nine bodies with adaptive resolution
 Added procedural maps, shaded planets, rings with shadows, moving stars and nebulae, orbit controls and focus transitions. Type check passed. Inspected Chrome at 1440×900, corrected font imports, moved Venus away from the Sun and reduced ring aliasing. Orbits are stylized and can overlap in projection. Next wire the player and analysis. Mobile layout, fallback and performance checks pending.
+
+## Phase 3 · Connect local playback, analysis and responsive lighting
+Added session queue, transport, drag/drop, offline seek overview for smaller files, Web Audio FFT, envelope follower, spectral flux beats, interval BPM, analysis panel and visual routing. TypeScript and 3 synthetic unit tests passed. Browser playback tests pending. Settings and advanced mode buttons still awaiting phase 5. Next evaluate mood options.

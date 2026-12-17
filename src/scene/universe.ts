@@ -3,7 +3,7 @@ import {space} from './sky'
 import {stars} from './stars'
 import {bodies,makeBody} from './bodies'
 import {CameraRig} from './camera'
-import {performanceInfo,type Config} from '../state/config'
+import {signal,performanceInfo,type Config} from '../state/config'
 
 export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number)=>void,onManual:()=>void){
  const canvas=document.createElement('canvas')
@@ -42,6 +42,9 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  }
  resize();rig.start(config().reduced)
  window.addEventListener('resize',resize)
+ const shock=new T.Mesh(new T.RingGeometry(.987,1,128),new T.MeshBasicMaterial({color:'#ffb6a1',transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}))
+ shock.rotation.x=-Math.PI/2;scene.add(shock)
+ let beats=0,age=2
  let last=0,time=0,frames=0,stamp=0
  const point=new T.Vector3(),inverse=new T.Quaternion()
  renderer.setAnimationLoop(ms=>{
@@ -49,26 +52,39 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  const dt=Math.min(.055,(ms-last)/1000);last=ms
  const c=config(),motion=c.reduced?0:c.motion
  if(quality!==(c.quality==='Auto'?auto:c.quality))resize()
- time+=dt*motion
+ const intensity=c.reactive?c.reaction*(c.reduced?.2:1):0
+ const drive=signal.energy*intensity,bass=signal.bass*intensity
+ time+=dt*motion*(1+.65*drive)
+ age+=dt
+ if(beats!==signal.beats){beats=signal.beats;if(age>.42)age=0}
+ shock.visible=c.effects&&!c.reduced&&age<1&&intensity>0
+ shock.material.opacity=.42*intensity*(1-age)**2
+ shock.scale.setScalar(1.9+age*12)
  const u=dust.material.uniforms
- sky.t.value=u.time.value=time
- sky.power.value=c.sky==='Void'?.08:c.sky==='Stardust'?.48:1
- dust.rotation.y=time*.0035
+ sky.t.value=u.time.value=time; u.hi.value=signal.high*intensity*1.85+signal.pulse*intensity*.4
+ sky.power.value=c.sky==='Void'?.08:c.sky==='Stardust'?.48:1+drive*.38
+ dust.rotation.y+=dt*motion*(.0035+drive*.009+signal.pulse*intensity*.018)
  dust.geometry.setDrawRange(0,Math.floor((quality==='High'?9000:quality==='Medium'?5500:2500)*c.density))
  const small=innerWidth<720
  for(const [i,b] of objects.entries()){
  const {radius,root,surface,ring,glow}=b
- b.angle+=dt*motion*c.speed*.085/(1+radius*.57)
+ b.angle+=dt*motion*c.speed*(1+drive*1.6+signal.pulse*intensity)*.085/(1+radius*.57)
  root.position.set(radius*Math.cos(b.angle),0,radius*Math.sin(b.angle))
  surface.rotation.y+=dt*motion*(.09+i*.014)*(i===2?-1:1)
  const m=surface.material.uniforms
  m.t.value=time
  if(i){
  m.lightDir.value.copy(root.position).negate().normalize()
- m.light.value=c.light
+ m.light.value=c.light*(1+drive*.32);m.energy.value=drive+signal.mid*intensity
+ if(ring)ring.material.uniforms.drive.value=signal.mid*intensity+signal.pulse*intensity
  if(ring)ring.material.uniforms.sun.value.copy(m.lightDir.value).applyQuaternion(inverse.copy(ring.quaternion).invert())
  }
- glow.material.opacity=c.glow*(i?.45:.96+.04*Math.sin(time*2.3))
+ if(!i){
+ m.bass.value=bass
+ surface.scale.setScalar(b.r*(1+.105*bass))
+ glow.scale.setScalar(b.r*6.4*(1+.15*bass))
+ }
+ glow.material.opacity=c.glow*(i?.55+drive:.98+.04*Math.sin(time*2.3)+bass*.45)
  b.path.visible=c.effects
  }
  rig.update(dt,time,objects,motion*c.camera,c.reduced)
