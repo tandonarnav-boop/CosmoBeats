@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+:root{font:14px 'Manrope Variable',sans-serif;color:#f9f7ff;color-scheme:dark;--muted:#b3b1c8;--accent:#c6afff;--line:#ddd6ff22;--display:'Space Grotesk Variable',sans-serif}
+body{overflow:hidden}
+#universe,body:after{position:fixed;inset:0}
+#universe{touch-action:none;user-select:none;overflow:hidden;background:center/cover url('/sky.jpg')}
+body:after{content:"";pointer-events:none;background:linear-gradient(#050515a8,transparent 19%,transparent 72%,#03030eb8);z-index:1}
+header,nav,.actions,button,.brand{display:flex;align-items:center}
+header{position:fixed;top:26px;left:3%;right:3%;justify-content:space-between;z-index:3}
+.brand{font:650 23px var(--display);letter-spacing:-1.05px}
+.brand img{width:48px;margin-right:9px}
+.brand small{font:650 11px var(--display);letter-spacing:.3px;color:var(--accent);border:1px solid #b7a1ff55;padding:2px 5px;border-radius:6px;margin-left:9px}
+button,select,input{font:inherit;color:inherit}
+button{background:none;border:none;cursor:pointer;justify-content:center;gap:9px;color:#dbd9eb;font-weight:630;padding:10px;border-radius:50px;transition:background .2s,color .2s}
+button:hover,button.active{background:#dbceff1c;color:white}
+button.active{box-shadow:inset 0 0 0 1px #e0cfff30;background:#ad91ff36}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+svg{width:20px;height:20px;stroke-width:1.75;flex:none}
+.glass{border:1px solid var(--line);box-shadow:0 8px 34px #01011438,inset 0 1px #ffffff05;background:linear-gradient(115deg,#202034a8,#0d0d20c4);backdrop-filter:blur(24px)}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:4px;border-radius:50px;padding:5px}
+nav button,.actions .glass{padding:10px 19px;font-size:13px}
+nav svg,.actions .glass svg{width:17px;height:17px}
+nav .active svg{color:var(--accent)}
+.actions{gap:9px}
+.actions .glass{margin-right:8px}
+
