@@ -1,3 +1,4 @@
+import {themes} from './themes'
 import * as T from 'three'
 import {space} from './sky'
 import {stars} from './stars'
@@ -44,15 +45,23 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  window.addEventListener('resize',resize)
  const shock=new T.Mesh(new T.RingGeometry(.987,1,128),new T.MeshBasicMaterial({color:'#ffb6a1',transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending}))
  shock.rotation.x=-Math.PI/2;scene.add(shock)
+ let pace=1,light=1,strength=1
  let beats=0,age=2
  let last=0,time=0,frames=0,stamp=0
  const point=new T.Vector3(),inverse=new T.Quaternion()
  renderer.setAnimationLoop(ms=>{
  if(document.hidden)return
  const dt=Math.min(.055,(ms-last)/1000);last=ms
- const c=config(),motion=c.reduced?0:c.motion
+ const c=config()
+ const mood=c.mood==='Auto'?(c.reactive&&signal.mood||'Auto'):c.mood
+ const theme=themes[mood as keyof typeof themes]??themes.Auto
+ const mix=1-Math.exp(-dt*.78)
+ const tint=dust.material.uniforms.tint.value
+ sky.tint.value.lerp(theme[0],mix);tint.lerp(theme[1],mix)
+ pace+=(theme[2]-pace)*mix;light+=(theme[3]-light)*mix;strength+=(theme[4]-strength)*mix
+ const motion=c.reduced?0:c.motion*pace
  if(quality!==(c.quality==='Auto'?auto:c.quality))resize()
- const intensity=c.reactive?c.reaction*(c.reduced?.2:1):0
+ const intensity=c.reactive?c.reaction*strength*(c.reduced?.2:1):0
  const drive=signal.energy*intensity,bass=signal.bass*intensity
  time+=dt*motion*(1+.65*drive)
  age+=dt
@@ -75,7 +84,7 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  m.t.value=time
  if(i){
  m.lightDir.value.copy(root.position).negate().normalize()
- m.light.value=c.light*(1+drive*.32);m.energy.value=drive+signal.mid*intensity
+ m.hue.value.copy(tint); m.light.value=c.light*light*(1+drive*.32);m.energy.value=drive+signal.mid*intensity
  if(ring)ring.material.uniforms.drive.value=signal.mid*intensity+signal.pulse*intensity
  if(ring)ring.material.uniforms.sun.value.copy(m.lightDir.value).applyQuaternion(inverse.copy(ring.quaternion).invert())
  }

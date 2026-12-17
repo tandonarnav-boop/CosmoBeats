@@ -13,3 +13,6 @@ Added procedural maps, shaded planets, rings with shadows, moving stars and nebu
 
 ## Phase 3 · Connect local playback, analysis and responsive lighting
 Added session queue, transport, drag/drop, offline seek overview for smaller files, Web Audio FFT, envelope follower, spectral flux beats, interval BPM, analysis panel and visual routing. TypeScript and 3 synthetic unit tests passed. Browser playback tests pending. Settings and advanced mode buttons still awaiting phase 5. Next evaluate mood options.
+
+## Phase 4 · Estimate mood locally and blend six interactive environments
+MTG models reviewed at essentia.upf.edu/models.html carry CC BY-NC-SA 4.0 terms. Chose a transparent five-second heuristic without model downloads. Two mood tests passed, including uncertainty and silence. No model loader, so model failure tests do not apply. Manual themes added. Next build journeys, presets, demos and accessibility.

@@ -1,0 +1,34 @@
+import {signal} from '../state/config'
+export const moods=['Happy','Sad','Romantic','Energetic','Calm','Dark'] as const
+export type Mood=typeof moods[number]
+type Features={energy:number;brightness:number;weight:number;rhythm:number}
+const profiles:Record<Mood,number[]>={
+ Happy:[.47,.39,.29,.65],Sad:[.2,.17,.19,.25],Romantic:[.34,.22,.27,.41],
+ Energetic:[.74,.3,.43,.89],Calm:[.11,.28,.21,.14],Dark:[.33,.07,.61,.34]
+}
+// Hand-authored reference points, not learned parameters or calibrated probabilities.
+export function estimate(x:Features){
+ const nearest=moods.map(name=>({name,d:Math.hypot(...profiles[name].map((v,i)=>v-[x.energy,x.brightness,x.weight,x.rhythm][i]))})).sort((a,b)=>a.d-b.d)
+ return {name:nearest[0].name,ambiguous:nearest[0].d>.38||nearest[1].d-nearest[0].d<.075}
+}
+let seconds=0,level=0,high=0,bass=0,total=0,beats=0,quiet=0
+export function clearMood(){
+ seconds=level=high=bass=total=beats=quiet=0;signal.mood='';signal.status='Waiting for audio'
+}
+export function sampleMood(dt:number,beat:boolean,active:boolean){
+ if(!active||signal.energy<.008){
+ quiet+=dt
+ if(quiet>1.8)clearMood()
+ return
+ }
+ quiet=0
+ if(!signal.mood)signal.status='Listening…'
+ seconds+=dt;level+=signal.energy*dt;high+=signal.high*dt;bass+=signal.bass*dt
+ total+=(signal.bass+signal.high+signal.mid)*dt
+ if(beat)beats++
+ if(seconds<5)return
+ const result=estimate({energy:level/seconds,brightness:high/(total||1),weight:bass/(total||1),rhythm:Math.min(1,signal.bpm?signal.bpm/165:beats/seconds/2.8)})
+ signal.mood=result.name
+ signal.status=result.ambiguous?'Uncertain match':'Distinct match'
+ seconds=level=high=bass=total=beats=0
+}

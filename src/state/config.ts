@@ -5,6 +5,6 @@ export const defaults = {
 }
 export type Config = typeof defaults
 export type Mode = 'Explore'|'Journey'|'Classic'
-export const signal = {bass:0,mid:0,high:0,energy:0,pulse:0,beats:0,mood:'',bpm:0}
+export const signal = {bass:0,mid:0,high:0,energy:0,pulse:0,beats:0,mood:'',status:'Waiting for audio',bpm:0}
 export const performanceInfo = { fps:0, calls:0, textures:0, geometries:0, quality:'' }
 

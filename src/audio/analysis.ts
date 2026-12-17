@@ -1,3 +1,4 @@
+import {clearMood,sampleMood} from './mood'
 import {signal} from '../state/config'
 
 export class BeatTracker {
@@ -39,7 +40,7 @@ export const wave=new Float32Array(2048),bins=new Float32Array(1024).fill(-Infin
 let tracker=new BeatTracker(),previous=new Float32Array(1024)
 export function resetAnalysis(){
  tracker=new BeatTracker()
- previous.fill(0)
+ clearMood();previous.fill(0)
  signal.bpm=0
 }
 export function analyse(analyser:AnalyserNode|null,now:number,dt:number){
@@ -68,5 +69,6 @@ export function analyse(analyser:AnalyserNode|null,now:number,dt:number){
  envelope('mid',band(bins,hz,180,2200)*6)
  envelope('high',band(bins,hz,2200,16000)*12)
  envelope('energy',rmsValue*3.2)
+ sampleMood(dt,beat,!!analyser)
  return beat
 }

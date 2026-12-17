@@ -27,5 +27,5 @@ export function Analysis(){
  {(['bass','mid','high','energy'] as const).map((key,i)=><label className="row" key={key}>{['Bass','Midrange','Treble','Energy'][i]}<meter value={signal[key]}/>{Math.round(signal[key]*100)}%</label>)}
  <p>Smoothed, normalized levels before volume control.</p>
  <div className="row">Estimated BPM <b>{signal.bpm||'—'}</b></div>
- <div className="row">Mood estimate <b>{signal.mood||'Listening…'}</b></div></>
+ <div className="row">Mood estimate <b>{signal.mood||'—'}</b></div><p>Heuristic · {signal.status}. Based on energy, band balance and rhythm over five seconds.</p></>
 }

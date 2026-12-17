@@ -1,6 +1,7 @@
+import {moods} from './audio/mood'
 import {useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Orbit,Clapperboard,Smile,Settings,Maximize,Plus,ChartNoAxesColumn,X,AudioLines,SlidersHorizontal,House} from 'lucide-react'
+import {Sparkles,Orbit,Clapperboard,Smile,Settings,Maximize,Plus,ChartNoAxesColumn,X,AudioLines,SlidersHorizontal,House} from 'lucide-react'
 import '@fontsource-variable/manrope/index.css'
 import '@fontsource-variable/space-grotesk/index.css'
 import './style.css'
@@ -63,7 +64,8 @@ function App(){
  <div className="dock glass">
  <Icon title="Audio reactive" active={config.reactive} click={()=>setConfig({...config,reactive:!config.reactive})}><AudioLines/></Icon>
  <Icon title="Audio analysis" active={panel==='Audio analysis'} click={()=>open('Audio analysis')}><ChartNoAxesColumn/></Icon>
- <Icon title="Universe Creator" active={panel==='Universe Creator'} click={()=>open('Universe Creator')}><SlidersHorizontal/></Icon>
+ <Icon title="Mood theme" active={panel==='Mood theme'} click={()=>open('Mood theme')}><Sparkles/></Icon>
+ <Icon title="Universe Creator"  active={panel==='Universe Creator'} click={()=>open('Universe Creator')}><SlidersHorizontal/></Icon>
  <Icon title="System view" click={()=>visit(-1)}><House/></Icon></div>
  <Player library={()=>open('Music library')}/>
  {panel&&<aside className="glass sheet" aria-label={panel}>
@@ -71,6 +73,8 @@ function App(){
  {panel==='Planet'&&<><p>{bodies[selected][5]}</p><button className="primary" onClick={()=>visit(-1)}>Return to system</button></>}
  {panel==='Music library'&&<Library add={add}/>}
  {panel==='Audio analysis'&&<Analysis/>}
+ {panel==='Mood theme'&&<><p>Auto follows the local mood estimate when audio reactions are on. Choose a theme to override it.</p>
+ {['Auto',...moods].map(m=><button key={m} className={config.mood===m?'active':''} onClick={()=>setConfig({...config,mood:m})}>{m}</button>)}</>}
  </aside>}
  {message&&<div role="status" className="toast glass">{message}</div>}
  </>
