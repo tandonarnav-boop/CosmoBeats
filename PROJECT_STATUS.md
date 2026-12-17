@@ -1,0 +1,6 @@
+# CosmoBeats 2.0 · handoff log
+
+## Recovery baseline
+Searched Downloads and AI Projects by filename, matching HTML content and ZIP member names for CosmoBeats and Sonicverse. No matching source or starter was found. The hosted address returned 401 and no matching owned or editable Site was available. No original files could be copied or reused. No changes to the hosted site. This is an independent rebuild from the workshop brief. Public GitHub lookup returned 404 (private repos unknown). All work stays local pending review.
+
+Resume from the last section, run npm ci if needed, npm run dev, then npm test and npm run build. Local Git bundles in .recovery are excluded from source. To recover into an empty folder, git clone /absolute/path/to/checkpoint.bundle new-folder. Never publish, choose a final license or update the portfolio without approval.

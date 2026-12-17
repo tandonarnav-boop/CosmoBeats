@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.recovery/
+.local/
+.env*
+.DS_Store
+*.log
+*.tsbuildinfo
+.vercel/
+test-results/
+playwright-report/
+*.mp3
+*.m4a
+*.ogg
+*.flac
+*.wav
+*.aac
