@@ -24,6 +24,12 @@ The left dock, shown above the player on phones, controls audio reactions, live 
 | H / F | Hide controls or toggle fullscreen |
 | 0 / Escape | Return home or dismiss the current overlay |
 
+## Music library
+
+Press **L** or use the queue icon. **Upload Music** copies files into local browser storage. The folder button appears in supporting browsers. Open **Songs** to search, sort and switch sections. Choose the heart to like a song or the three dots to edit its details, assign it to playlists, change its queue position or delete it. **My Playlists** includes creation and JSON exchange. **Now Playing** shows the current artwork and playback statistics.
+
+[Library guide, storage scope and backup](docs/LIBRARY.md)
+
 ## Run locally
 
 Use Node 26 and npm. Development was tested with Node 26.15.0. Install the locked packages and start the loopback server.
@@ -49,8 +55,9 @@ React and TypeScript provide the controls. Three.js and custom GLSL render the s
 
 ```mermaid
 flowchart LR
-    W[Demo worker] --> Q[Session queue]
-    F[Local files] --> Q
+    W[Demo worker] --> Q[Persistent queue]
+    F[Local files] --> I[(IndexedDB)]
+    I --> Q
     Q --> A[Media element]
     A --> FFT[Web Audio analyser]
     FFT --> V[Volume and speakers]
@@ -72,9 +79,9 @@ flowchart LR
 
 ## Privacy and limits
 
-- Files and playlists live in the current tab's memory. Refreshing discards them. Reopen personal files with the picker because a browser cannot silently restore arbitrary local paths.
+- Music, edited tags, artwork, history, playlists and queue are stored in IndexedDB. The resume cursor is in localStorage. Stay on the same browser profile and origin. Private browsing, eviction or clearing site data can remove the library. See [storage and backup](docs/LIBRARY.md).
 - Preferences and named presets use localStorage for this origin. Clearing site data or changing host or port can make them unavailable. Export JSON for a portable copy. Presets contain visual settings, never music.
-- Playback depends on browser codecs and a user gesture. Long or large files use a standard time slider instead of an offline peak preview. The library shows filenames instead of embedded metadata.
+- Playback depends on browser codecs and a user gesture. Long or large files use a standard time slider instead of an offline peak preview. Supported embedded tags and artwork appear automatically. Untagged songs use filenames and cosmic cover art.
 - Relative size, distance, velocity and orbital planes are art directed. Planets may pass behind one another and labels can disappear to prevent overlap. The composition is not an ephemeris.
 - WebGL 2 is needed for the 3D view. Audio and analysis remain usable without it. The default Auto quality can step down under sustained low frame rates. Set a quality level manually to override it.
 - This is a new implementation of the concept from the Full-Power Frontend Workshop at SRM IST, Kattankulathur on 26 October 2026. No original source was recovered.

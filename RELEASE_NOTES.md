@@ -9,9 +9,13 @@ This rebuild takes the emotional planets concept from the 2026 workshop into a c
 - Choose six interpolated themes, a guided camera journey or expressive Classic characters.
 - Save, duplicate and exchange visual presets, adjust graphics quality or reduce motion.
 
+## Personal library upgrade
+
+IndexedDB stores audio once per content hash. Playlist cards, smart sections, inline metadata edits, cover artwork and portable playlist metadata now share a persistent queue and listening history. The same audio graph drives demos, stored audio and automatic transitions. Playback restores paused at the last saved position.
+
 ## Limits of this candidate
 
-The solar system is stylized. Mood uses a heuristic and BPM is approximate. The application keeps local playlists for the session only. Browser support determines audio decoding, fullscreen and WebGL behavior. There is no microphone, video recording, account, streaming integration or cloud storage.
+The solar system is stylized. Mood uses a heuristic and BPM is approximate. Playlists and music persist within browser storage and can be lost if the browser clears that data. Browser support determines audio decoding, fullscreen and WebGL behavior. There is no microphone, video recording, account, streaming integration or cloud storage.
 
 [QA record](docs/QA.md) · [Third-party credits](docs/CREDITS.md) · [Release checklist](docs/RELEASE.md)
 

@@ -16,6 +16,7 @@ The distribution includes [the full third-party notices](../public/THIRD-PARTY-N
 | --- | --- | --- |
 | React, React DOM 19.3.1 and Scheduler 0.28.0 | Application UI | MIT |
 | Three.js 0.187.0 including OrbitControls | WebGL rendering and interaction | MIT |
+| jsmediatags 3.9.7 | On-demand embedded metadata and artwork reader | BSD-3-Clause |
 | Lucide React 1.94.0 | Icons | ISC with MIT terms for Feather-derived icons |
 | Manrope Variable 5.3.2, Space Grotesk Variable 5.3.1 via Fontsource | Locally served fonts | SIL OFL 1.1 |
 | Vite 8.4.4, Vitest 5.1.2, Prettier 3.10.3, React and Three type packages | Development and testing | MIT |

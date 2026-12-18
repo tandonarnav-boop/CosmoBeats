@@ -29,3 +29,9 @@ Auto starts at Medium on small viewports and High elsewhere. Two low-rate measur
 - To change the look, adjust **src/scene/themes.ts** or the shader uniforms. For layout use **src/style.css** and **src/ui/**.
 - To add a preference, update **src/state/config.ts**, validation in **presets.ts** and the corresponding UI. Imported settings are whitelisted by key, type, range and enum. Add migrations before changing the saved schema in a future release.
 - Added a detector or preference? Pin its behavior in **tests/** and exercise the real browser path in **scripts/browser.mjs**.
+
+## Persistent audio
+
+The library module in src/audio/library.ts owns the cosmobeats-music database. The songs store uses SHA-256 keys and contains a File plus read-only base metadata. The details store overlays edits, likes, play counts and analysis summaries for each ID. The settings store holds a snapshot of playlist IDs, ordered song references and transport state. The demo worker recreates the two built-in recordings on startup before resolving their references. Only the active playback file needs a long-lived object URL. Temporary metadata probes are never played.
+
+The player loads the saved state once and keeps the existing media element connected across panel changes. Changing tracks revokes the old URL. Position is sampled about once per second and on pause, seek and page hide. Media Session actions delegate to the same transport. Playlist and queue operations change references. Permanent deletion removes the song and its details in a single transaction. Missing references are filtered on startup.

@@ -31,3 +31,6 @@ Saved pre-upgrade tag and Git bundle. Existing transport, analyser, renderer and
 
 ## Library checkpoint 2
 Integrated the compact library panel, metadata editor, playlist cards, smart views, storage controls and playlist JSON. Synthetic Chrome tests passed a complete restart. Brave passed a fresh headless session and reload after the persistent profile stalled on launch. ID3 artwork and quota simulation passed. Final shuffle order restoration and rendering limits await regression.
+
+## Personal library release candidate
+Integrated IndexedDB music, playlist metadata exchange, generated covers, smart views, stored queue and paused resume. Read docs/LIBRARY.md before moving to another origin. The production address remains http://127.0.0.1:4186/. To restart after building, use npm run preview -- --port 4186 --strictPort. Chrome restart and Brave reload passed with synthetic test audio. Final Chrome library and regression runs, 7 unit tests and build passed. See docs/QA.md for browser limits and simulated quota handling. Safari and hardware keys unverified. Use .recovery/library.bundle for the current code and .recovery/pre-library.bundle for the previous candidate. No browser data in either. No public actions or portfolio edits.
