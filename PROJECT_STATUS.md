@@ -19,3 +19,6 @@ MTG models reviewed at essentia.upf.edu/models.html carry CC BY-NC-SA 4.0 terms.
 
 ## Phase 5 · Add worker-synthesized demos, guided journeys, Classic mode and local presets
 Two demo compositions, camera flybys with manual override, expressive faces and stories, fullscreen, hidden UI, customization, preset exchange, reduced motion and audio-only fallback implemented. Type check passed and desktop Chrome showed the demo player with waveform. QA should verify control flows, portrait camera, paused journey and the faint solar halo. No optional capture or microphone tools planned.
+
+## Phase 6 · Validate playback, responsive rendering and fallback in Chrome and Brave
+Seven unit tests, strict type check, production build and browser passes succeeded. See docs/QA.md for actual coverage, sample FPS, resource probe, build warnings and untested hardware. Fixed early playback, portrait framing, label overlap and glow. Added authentic captures, formatter, test runner and bundled third-party notices. No high-severity runtime advisory reported. Remaining work is release documentation and local review. No publication.
