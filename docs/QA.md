@@ -34,4 +34,3 @@ Both browser runs sampled High at 58 FPS, 30 draw calls and 10 textures in the S
 Inspected Chrome screenshots of the opening composition, Earth, journey, analysis panel and portrait layout. Repositioned Venus, adjusted the portrait camera, softened ring aliasing and replaced the weak glow with an animated view-facing shader.
 
 The automated suite does not measure sound quality, verify native touch hardware, test every codec, certify accessibility, test Safari/Firefox or simulate hours of playback. There is no ML loader to fail. Before public release, listen with headphones at a comfortable level, test two-finger pan and pinch on physical mobile hardware, and check the local build on the intended display at its native pixel ratio. Verify external links and asset paths on the selected host only after approval.
-

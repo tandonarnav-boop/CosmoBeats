@@ -22,3 +22,6 @@ Two demo compositions, camera flybys with manual override, expressive faces and 
 
 ## Phase 6 · Validate playback, responsive rendering and fallback in Chrome and Brave
 Seven unit tests, strict type check, production build and browser passes succeeded. See docs/QA.md for actual coverage, sample FPS, resource probe, build warnings and untested hardware. Fixed early playback, portrait framing, label overlap and glow. Added authentic captures, formatter, test runner and bundled third-party notices. No high-severity runtime advisory reported. Remaining work is release documentation and local review. No publication.
+
+## Phase 7 · Prepare local release candidate and static hosting materials
+README, architecture, credits, third-party notices, QA record, screenshots, release notes and Vercel build settings are ready. Static ZIP verified locally. Reviewed tracked paths, Git authors and history for personal data, common secret patterns and restricted assets. The intended author name and GitHub noreply address remain. No remote configured. No publication, portfolio changes or final license. Next step is author review. Use npm run preview -- --port 4186 after building for the same local origin. Restore the completed project from .recovery/phase-7.bundle if needed.

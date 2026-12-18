@@ -1,0 +1,9 @@
+.local/
+.recovery/
+test-results/
+docs/
+tests/
+node_modules/
+dist/
+.env*
+*.log
