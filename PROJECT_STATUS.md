@@ -42,3 +42,6 @@ Pre-publication backup at e17847c. The author approved MIT for original code, Gi
 The public GitHub repository and [v2.0.0 release](https://github.com/tandonarnav-boop/CosmoBeats/releases/tag/v2.0.0) both returned HTTP 200. The tag resolves to a454e35, matching the release source. Public production is [cosmobeats.vercel.app](https://cosmobeats.vercel.app/). Brave passed the deployed library suite including a same-profile reload. The author's personal library remains local to its original browser profile. For transfer see docs/LIBRARY.md.
 
 The approved portfolio change at 5083596 passed 13 admin tests, lint, production build and responsive card checks. Vercel reported READY on the existing project and served the exact screenshot. Public project visibility depends on the owner-managed Supabase projects collection.
+
+## Closure
+The signed-in portfolio editor published CosmoBeats through the existing Supabase Projects collection. The live [Projects section](https://arnav-portfolio-pi-plum.vercel.app/#projects) showed one CosmoBeats entry, all eight preceding entries, the verified 1440 × 900 image, and the correct GitHub and Vercel links. Separate draft collections were left untouched. The source, release, live app, Dock installation and portfolio integration are complete. Personal music and playlist transfer remains optional and local to the owner.
