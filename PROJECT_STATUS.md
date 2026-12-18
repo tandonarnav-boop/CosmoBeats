@@ -16,3 +16,6 @@ Added session queue, transport, drag/drop, offline seek overview for smaller fil
 
 ## Phase 4 · Estimate mood locally and blend six interactive environments
 MTG models reviewed at essentia.upf.edu/models.html carry CC BY-NC-SA 4.0 terms. Chose a transparent five-second heuristic without model downloads. Two mood tests passed, including uncertainty and silence. No model loader, so model failure tests do not apply. Manual themes added. Next build journeys, presets, demos and accessibility.
+
+## Phase 5 · Add worker-synthesized demos, guided journeys, Classic mode and local presets
+Two demo compositions, camera flybys with manual override, expressive faces and stories, fullscreen, hidden UI, customization, preset exchange, reduced motion and audio-only fallback implemented. Type check passed and desktop Chrome showed the demo player with waveform. QA should verify control flows, portrait camera, paused journey and the faint solar halo. No optional capture or microphone tools planned.

@@ -1,3 +1,5 @@
+import {Journey} from './journey'
+import {faces} from '../ui/classic'
 import {themes} from './themes'
 import * as T from 'three'
 import {space} from './sky'
@@ -13,9 +15,17 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  const renderer=new T.WebGLRenderer({canvas,context})
  host.append(canvas)
  const scene=new T.Scene(),rig=new CameraRig(canvas,onManual),cam=rig.camera
+ const journey=new Journey(rig)
+ let classic=false,hidden=false
  const loader=new T.TextureLoader()
  const sky=space(scene,loader.load('./sky.jpg')),dust=stars(scene)
- const objects=bodies.map(b=>makeBody(b,scene,loader))
+ const objects=bodies.map((b,i)=>{
+ const body=makeBody(b,scene,loader)
+ const face=document.createElement('div')
+ face.className='face';face.setAttribute('aria-hidden','true');face.textContent=faces[i]
+ host.append(face)
+ return {...body,face}
+ })
  objects.forEach(({label},i)=>{host.append(label);label.onclick=()=>onVisit(i)})
  const pointer=new T.Vector2(),ray=new T.Raycaster()
  function hit(e:PointerEvent){
@@ -96,14 +106,20 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  glow.material.opacity=c.glow*(i?.55+drive:.98+.04*Math.sin(time*2.3)+bass*.45)
  b.path.visible=c.effects
  }
- rig.update(dt,time,objects,motion*c.camera,c.reduced)
+ if(journey.active)journey.update(dt,objects,c.camera*motion,drive,signal.pulse*intensity)
+ else rig.update(dt,time,objects,motion*c.camera,c.reduced)
  sky.offset.value.set(.028*Math.sin(cam.rotation.y),.028*Math.cos(cam.rotation.x+1.7))
  const boxes:number[][]=[]
  for(const [i,b] of objects.entries()){
  const p=point.copy(b.root.position).project(cam)
  const scale=innerHeight*.5*cam.projectionMatrix.elements[5]*b.r/cam.position.distanceTo(b.root.position)
  const x=(p.x+1)*innerWidth*.5,y=(1-p.y)*innerHeight*.5-scale-(small?24:32)
- const show=c.labels&&p.z<1&&p.z>0&&x>38&&x<innerWidth-38&&y>80&&y<innerHeight-145&&
+ b.face.hidden=!classic||p.z>1||p.z<0||scale<11
+ if(!b.face.hidden){
+ b.face.style.fontSize=Math.min(95,scale*.67)+'px'
+ b.face.style.transform='translate('+x+'px,'+((1-p.y)*innerHeight*.5)+'px) translate(-50%,-50%) scale('+(1+signal.pulse*intensity*.18)+')'
+ }
+ const show=!hidden&&!journey.active&&c.labels&&p.z<1&&p.z>0&&x>38&&x<innerWidth-38&&y>80&&y<innerHeight-145&&
  (rig.follow<0||i===rig.follow)&&!boxes.some(([a,b])=>Math.abs(a-x)<76&&Math.abs(b-y)<36)
  b.label.hidden=!show
  if(show){b.label.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%)';boxes.push([x,y])}
@@ -119,7 +135,7 @@ export function universe(host:HTMLDivElement,config:()=>Config,onVisit:(i:number
  frames=0;stamp=ms
  }
  })
- return {select:(i:number)=>rig.select(i),dispose(){
+ return {select:(i:number)=>rig.select(i),journey,classic:(v:boolean)=>{classic=v},hide:(v:boolean)=>{hidden=v},dispose(){
  renderer.setAnimationLoop(null)
  window.removeEventListener('resize',resize);rig.controls.dispose()
  scene.traverse(obj=>{
