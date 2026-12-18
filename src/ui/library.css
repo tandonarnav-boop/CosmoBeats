@@ -1,0 +1,149 @@
+.sheet.library {
+  width: min(456px, 94vw);
+  padding: 20px;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  font-size: 13px;
+}
+.library .heading {
+  margin-bottom: 10px;
+}
+.cbtools,
+.cbtabs,
+.cbtrack,
+.cbmenu {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.cbtools,
+.cbtabs {
+  justify-content: space-between;
+  margin: 12px 0;
+}
+.cbtabs {
+  border-block: 1px solid var(--line);
+  padding: 9px 0;
+}
+.cbtabs button,
+.cbmenu button,
+.cbtools button {
+  font-size: 12px;
+  padding: 9px 11px;
+}
+.library input:not([hidden]) {
+  background: #ffffff0a;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  width: 100%;
+  padding: 11px 12px;
+  margin: 5px 0;
+}
+.library select {
+  max-width: 100%;
+}
+.cbtrack {
+  gap: 0;
+  padding: 6px 0;
+}
+.cbtrack button:first-child {
+  text-align: left;
+  border-radius: 10px;
+  gap: 9px;
+}
+.cbtrack img {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+.cbtrack span small {
+  display: block;
+  font-weight: 450;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.cbtrack > small {
+  font-variant-numeric: tabular-nums;
+  margin-right: 5px;
+}
+.cbentry {
+  border-bottom: 1px solid var(--line);
+  padding: 4px 0;
+}
+.cbhero {
+  display: block;
+  width: 50%;
+  margin: 10px auto;
+  border-radius: 18px;
+}
+.cbmenu {
+  flex-wrap: wrap;
+  background: #ffffff08;
+  border-radius: 12px;
+  padding: 6px;
+  margin-bottom: 8px;
+}
+.library form label {
+  display: block;
+  text-transform: capitalize;
+}
+.danger {
+  color: #ffaeba;
+}
+.cbcards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+.cbcards button {
+  display: grid;
+  justify-content: stretch;
+  background: #ffffff08;
+  padding: 12px;
+  text-align: left;
+  border-radius: 16px;
+}
+.cbcards img {
+  width: 100%;
+  height: 88px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.cbcards button:hover {
+  background: #ffffff16;
+}
+@media (max-width: 520px) {
+  .sheet.library {
+    padding: 13px;
+    max-height: calc(100dvh - 255px);
+    top: 108px;
+    right: 3%;
+  }
+  .cbtrack button {
+    padding: 5px;
+  }
+  .cbtrack img {
+    width: 25px;
+    height: 25px;
+  }
+  .cbtabs button,
+  .cbtools button {
+    padding: 7px 5px;
+    font-size: 11px;
+  }
+  .cbtools,
+  .cbtabs {
+    gap: 2px;
+  }
+  .cbtrack button:first-child {
+    padding-left: 0;
+    gap: 5px;
+  }
+}
+@media (max-height: 570px) {
+  .sheet.library {
+    top: 55px;
+    max-height: calc(100dvh - 140px);
+  }
+}

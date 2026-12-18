@@ -28,3 +28,6 @@ README, architecture, credits, third-party notices, QA record, screenshots, rele
 
 ## Library checkpoint 1
 Saved pre-upgrade tag and Git bundle. Existing transport, analyser, renderer and demos retained. Added IndexedDB song and metadata stores, SHA-256 import checks, queue snapshots, cursor, listening statistics and media actions. UI integration in progress, new panel module pending. Browser validation pending.
+
+## Library checkpoint 2
+Integrated the compact library panel, metadata editor, playlist cards, smart views, storage controls and playlist JSON. Synthetic Chrome tests passed a complete restart. Brave passed a fresh headless session and reload after the persistent profile stalled on launch. ID3 artwork and quota simulation passed. Final shuffle order restoration and rendering limits await regression.

@@ -231,7 +231,7 @@ export function About() {
         controls or closes a panel.
       </p>
       <p>
-        Sizes, distances and orbital speeds are artistically adjusted. Audio stays in this tab. Mood
+        Sizes, distances and orbital speeds are artistically adjusted. Imported audio stays in this browser. Mood
         is a local heuristic estimate.
       </p>
       <small>

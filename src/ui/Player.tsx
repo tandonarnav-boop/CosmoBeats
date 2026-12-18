@@ -1,4 +1,3 @@
-import {shuffled} from '../audio/library'
 import {
   Shuffle,
   Repeat,
@@ -10,11 +9,6 @@ import {
   Volume2,
   VolumeX,
   ListMusic,
-  AudioLines,
-  Trash2,
-  ChevronUp,
-  ChevronDown,
-  Plus,
 } from 'lucide-react'
 import { audio, player as p } from '../audio/player'
 import type { ReactNode } from 'react'
@@ -52,7 +46,7 @@ export function Player({ library }: { library: () => void }) {
   return (
     <footer className="glass">
       <button className="track" onClick={library} title="Music library">
-        <img src={track?.cover||"./drift.jpg"} alt="" />
+        <img src={track?.cover || './drift.jpg'} alt="" />
         <span>
           <strong>{track?.title ?? 'Add music'}</strong>
           <small>{track?.artist || track?.source || 'Local library'}</small>
@@ -60,18 +54,7 @@ export function Player({ library }: { library: () => void }) {
       </button>
       <div className="transport">
         <div className="controls">
-          <Icon
-            title="Shuffle"
-            active={p.shuffle}
-            click={() => {
-              p.shuffle = !p.shuffle
-              if(p.current){
-              const rest=p.tracks.filter(t=>t!==p.current)
-              p.tracks=p.shuffle?[p.current,...shuffled(rest)]:p.lookup(p.lists.find(l=>l.id===p.list)?.ids||p.songs.map(t=>t.id)).filter(t=>p.tracks.includes(t)).concat(p.tracks.filter(t=>p.list&&!p.lists.find(l=>l.id===p.list)?.ids.includes(t.id)))
-              }
-              p.update()
-            }}
-          >
+          <Icon title="Shuffle" active={p.shuffle} click={p.toggleShuffle}>
             <Shuffle />
           </Icon>
           <Icon disabled={!track} title="Previous track" click={() => p.step(-1)}>

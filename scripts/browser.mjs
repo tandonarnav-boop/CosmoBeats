@@ -1,3 +1,4 @@
+import {tone} from './tone.mjs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -32,25 +33,6 @@ const range = async (name, value) =>
 async function capture(name) {
   if (process.env.CB_CAPTURE === '1')
     await page.screenshot({ path: 'docs/' + name + '.jpg', quality: 93 })
-}
-function tone() {
-  const data = Buffer.alloc(44 + 48000 * 2 * 4)
-  data.write('RIFF')
-  data.writeUInt32LE(data.length - 8, 4)
-  data.write('WAVEfmt ', 8)
-  for (const [idx, val] of [
-    [16, 16],
-    [20, 65537],
-    [24, 48000],
-    [28, 96000],
-    [32, 1048578],
-    [40, data.length - 44],
-  ])
-    data.writeUInt32LE(val, idx)
-  data.write('data', 36)
-  for (let i = 0; i < 48000 * 4; i++)
-    data.writeInt16LE(16000 * Math.sin((i * Math.PI) / 240), 44 + i * 2)
-  return data
 }
 try {
   await page.goto(url)
@@ -140,7 +122,7 @@ try {
   await page.getByText(/cannot be decoded|Playback failed/).waitFor()
   console.log('Queue, audio upload, bass response, silence, invalid file and drop passed')
   await page.reload()
-  await show('Stellar Drift')
+  await show('tone')
   await page.waitForTimeout(1100)
   const box = await btn('Visit Earth').boundingBox()
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2 + 78)
@@ -221,7 +203,7 @@ try {
   ]) {
     await page.setViewportSize({ width, height })
     await page.reload()
-    await show('Stellar Drift')
+    await show('tone')
     await wait(1300)
     for (const selector of ['footer', 'nav', '.dock', '.brand', '.actions']) {
       const b = await page.locator(selector).boundingBox()
