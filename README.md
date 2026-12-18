@@ -1,6 +1,6 @@
 # CosmoBeats 2.0 — The Audio-Reactive Universe
 
-[Launch CosmoBeats](https://cosmobeats.vercel.app/) · [Library transfer guide](docs/LIBRARY.md#move-from-localhost-to-the-production-site-or-safari-dock)
+[Launch CosmoBeats](https://cosmobeats.vercel.app/) · [v2.0.0 release](https://github.com/tandonarnav-boop/CosmoBeats/releases/tag/v2.0.0) · [Library transfer guide](docs/LIBRARY.md#move-from-localhost-to-the-production-site-or-safari-dock)
 
 **Don't just listen to music. Explore it.**
 

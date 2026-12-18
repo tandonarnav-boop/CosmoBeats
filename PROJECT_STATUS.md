@@ -37,3 +37,8 @@ Integrated IndexedDB music, playlist metadata exchange, generated covers, smart 
 
 ## Production and Dock checkpoint
 Pre-publication backup at e17847c. The author approved MIT for original code, GitHub publication and free Vercel deployment. Reviewed tracked files and prior commits for private music, credentials, personal records and build artifacts. Deployment on https://cosmobeats.vercel.app/ verified with all 30 public files matching and Chrome regression checks passing. Safari Dock installation and local WAV persistence after reload verified. No personal library migration performed. GitHub authentication and separately approved portfolio publication remain outstanding. See docs/QA.md and docs/LIBRARY.md.
+
+## Public release checkpoint
+The public GitHub repository and [v2.0.0 release](https://github.com/tandonarnav-boop/CosmoBeats/releases/tag/v2.0.0) both returned HTTP 200. The tag resolves to a454e35, matching the release source. Public production is [cosmobeats.vercel.app](https://cosmobeats.vercel.app/). Brave passed the deployed library suite including a same-profile reload. The author's personal library remains local to its original browser profile. For transfer see docs/LIBRARY.md.
+
+The approved portfolio change at 5083596 passed 13 admin tests, lint, production build and responsive card checks. Vercel reported READY on the existing project and served the exact screenshot. Public project visibility depends on the owner-managed Supabase projects collection.
