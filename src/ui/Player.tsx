@@ -1,3 +1,4 @@
+import {shuffled} from '../audio/library'
 import {
   Shuffle,
   Repeat,
@@ -51,10 +52,10 @@ export function Player({ library }: { library: () => void }) {
   return (
     <footer className="glass">
       <button className="track" onClick={library} title="Music library">
-        <img src="./drift.jpg" alt="" />
+        <img src={track?.cover||"./drift.jpg"} alt="" />
         <span>
           <strong>{track?.title ?? 'Add music'}</strong>
-          <small>{track?.source ?? 'Local library'}</small>
+          <small>{track?.artist || track?.source || 'Local library'}</small>
         </span>
       </button>
       <div className="transport">
@@ -64,6 +65,10 @@ export function Player({ library }: { library: () => void }) {
             active={p.shuffle}
             click={() => {
               p.shuffle = !p.shuffle
+              if(p.current){
+              const rest=p.tracks.filter(t=>t!==p.current)
+              p.tracks=p.shuffle?[p.current,...shuffled(rest)]:p.lookup(p.lists.find(l=>l.id===p.list)?.ids||p.songs.map(t=>t.id)).filter(t=>p.tracks.includes(t)).concat(p.tracks.filter(t=>p.list&&!p.lists.find(l=>l.id===p.list)?.ids.includes(t.id)))
+              }
               p.update()
             }}
           >
@@ -134,33 +139,5 @@ export function Player({ library }: { library: () => void }) {
         </Icon>
       </div>
     </footer>
-  )
-}
-export function Library({ add }: { add: () => void }) {
-  return (
-    <>
-      <button className="primary" onClick={add}>
-        <Plus />
-        Add music
-      </button>
-      <p>Drop audio anywhere. Your queue stays in this tab until you reload.</p>
-      {p.tracks.map((t, i) => (
-        <div className="row item" key={t.id}>
-          <button className={p.current === t ? 'chosen' : ''} onClick={() => p.load(t)}>
-            <AudioLines />
-            <span>{t.title}</span>
-          </button>
-          <Icon title="Move up" disabled={!i} click={() => p.move(i, -1)}>
-            <ChevronUp />
-          </Icon>
-          <Icon title="Move down" disabled={i === p.tracks.length - 1} click={() => p.move(i, 1)}>
-            <ChevronDown />
-          </Icon>
-          <Icon title="Remove track" click={() => p.remove(t)}>
-            <Trash2 />
-          </Icon>
-        </div>
-      ))}
-    </>
   )
 }

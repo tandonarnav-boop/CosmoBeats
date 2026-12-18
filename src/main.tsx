@@ -27,7 +27,8 @@ import { universe } from './scene/universe'
 import { bodies } from './scene/bodies'
 
 import { player, audio } from './audio/player'
-import { Player, Library, Icon } from './ui/Player'
+import {Library} from './ui/Library'
+import { Player, Icon } from './ui/Player'
 import { Analysis } from './ui/Analysis'
 
 function App() {
@@ -94,7 +95,7 @@ function App() {
   }, [presets])
   useEffect(() => engine.current?.hide(hidden), [hidden])
   useEffect(() => {
-    player.update = () => refresh((n) => n + 1)
+    player.update = () => {player.persist();refresh((n) => n + 1)}
     player.notice = notice
     const stop = player.start()
     try {
@@ -104,12 +105,9 @@ function App() {
     }
     setFallback(!engine.current)
     const demo = new Worker(new URL('./audio/demo.worker.ts', import.meta.url), { type: 'module' })
-    demo.onmessage = ({ data }) => {
-      player.tracks.push(data)
-      if (!player.current) player.load(data, false)
-      else player.update()
-    }
-    demo.onerror = () => notice('Demo unavailable. You can still add local music.')
+    const demos:import('./audio/player').Track[]=[]
+    demo.onmessage=({data})=>{demos.push(data);if(demos.length===2)void player.init(demos)}
+    demo.onerror=()=>{notice('Demo unavailable.');void player.init(demos)}
     function drop(e: DragEvent) {
       e.preventDefault()
       if (e.dataTransfer) player.add(e.dataTransfer.files)
@@ -333,7 +331,7 @@ function App() {
           <Player library={() => open('Music library')} />
           {panel && (
             <aside
-              className={'glass sheet ' + (panel === 'Planet' ? 'info' : '')}
+              className={'glass sheet ' + (panel === 'Planet' ? 'info' : panel==='Music library'?'library':'')}
               aria-label={panel}
             >
               <div className="row heading">
