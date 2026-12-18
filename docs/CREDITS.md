@@ -28,6 +28,6 @@ See package-lock.json for the resolved tree, versions and package license metada
 
 The [Essentia MTG catalog](https://essentia.upf.edu/models.html) was evaluated. The published MTG weights carry CC BY-NC-SA 4.0 terms or require separate arrangements. To keep this build lightweight and avoid restricting downstream distribution, no model, inference runtime or weights are included. The heuristic is the only automatic path and works locally with no model service or loading state.
 
-## Recommendation
+## Scope
 
-MIT is recommended for the original application code for a permissive portfolio release, subject to the author's decision. Keep third-party notices and font terms intact. Decide separately which original branding, artwork and compositions to include in the grant. No license has been applied to original work in this candidate.
+[MIT](../LICENSE) covers original code only. Branding, imagery, screenshots and music are excluded. Third-party notices and font terms remain in force.

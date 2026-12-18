@@ -1,5 +1,7 @@
 # CosmoBeats 2.0 — The Audio-Reactive Universe
 
+[Launch CosmoBeats](https://cosmobeats.vercel.app/) · [Library transfer guide](docs/LIBRARY.md#move-from-localhost-to-the-production-site-or-safari-dock)
+
 **Don't just listen to music. Explore it.**
 
 A browser instrument by Arnav Tandon. Drop a song into a living solar system, follow Earth through its orbit or let a guided camera travel between nine worlds. Two original tracks are synthesized locally so visitors can start with a single click.
@@ -86,6 +88,6 @@ flowchart LR
 - WebGL 2 is needed for the 3D view. Audio and analysis remain usable without it. The default Auto quality can step down under sustained low frame rates. Set a quality level manually to override it.
 - This is a new implementation of the concept from the Full-Power Frontend Workshop at SRM IST, Kattankulathur on 26 October 2026. No original source was recovered.
 
-## Release status
+## License
 
-Local review candidate. No final project license has been selected. Third-party licenses remain in force. See the [static release checklist](docs/RELEASE.md).
+The [MIT license](LICENSE) applies only to original program code, including the synthesizer implementation. The CosmoBeats name and marks, artwork, screenshots, musical compositions and recordings are excluded. Third-party assets and dependencies retain their own terms. See [credits](docs/CREDITS.md).

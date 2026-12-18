@@ -22,3 +22,14 @@ Open the drive icon for the sum of imported file sizes. The site's browser estim
 Keep originals backed up outside the browser. Export JSON per playlist and keep it private. It contains filenames or titles, artists, albums, hashes and order but no recordings. Restore by importing the same original bytes first, then use My Playlists → Import JSON. Only matching tracks are linked. Missing or repeated IDs are reported. This does not restore edits, listening history or likes. A full music archive was evaluated and deferred because building one in memory can duplicate a large collection and exhaust browser memory. The project Git bundle contains code and static assets only.
 
 No account, remote audio service or telemetry is involved. Browser storage is not encrypted by this application. Anyone with access to this browser profile can access the collection. Keep exported playlists and personal audio outside the source tree.
+
+## Move from localhost to the production site or Safari Dock
+
+1. Keep the localhost server and original browser profile available. Open the address where you actually imported the songs, commonly http://127.0.0.1:4186/. Do not clear its site data.
+2. In Music library → My Playlists, open each list and choose Export JSON. Save each export under a distinct private filename outside any Git repository. Keep the original audio files in place. Note track counts, edited tags and likes. Export desired Universe Creator presets separately.
+3. For a browser library, open [the production site](https://cosmobeats.vercel.app/). For a Dock library, launch **CosmoBeats** from the Dock and perform the following steps inside that window. These storage locations can be independent even on the same Mac.
+4. Open Storage and check available space. Request persistent storage if offered. Use Upload Music or folder import to select the original, unchanged audio files. Importing stores another local copy. Allow enough disk space for both libraries.
+5. After the music is saved, import each playlist JSON once from My Playlists. Check the matched count. References use exact file hashes. If any are missing, add the original bytes, remove only the incomplete destination playlist and import its JSON again. Compare order and counts with the source.
+6. Reapply likes and edits as needed. Import visual presets in Universe Creator. Play a song, quit and reopen the destination, then confirm it remains available. Keep source storage and original files intact.
+
+Metadata exports omit audio, history, likes, resume position, current queue and full settings. They cannot recreate missing audio files. The public app does not require a local server, but its shell and assets are not guaranteed to open offline. For a fresh installation on a supported Mac follow [Apple's Safari web app instructions](https://support.apple.com/en-us/104996) and use the production URL.

@@ -1,4 +1,4 @@
-# CosmoBeats 2.0 · local release candidate
+# CosmoBeats 2.0.0
 
 This rebuild takes the emotional planets concept from the 2026 workshop into a continuously animated, audio-driven WebGL environment.
 
@@ -13,10 +13,10 @@ This rebuild takes the emotional planets concept from the 2026 workshop into a c
 
 IndexedDB stores audio once per content hash. Playlist cards, smart sections, inline metadata edits, cover artwork and portable playlist metadata now share a persistent queue and listening history. The same audio graph drives demos, stored audio and automatic transitions. Playback restores paused at the last saved position.
 
-## Limits of this candidate
+## Known limits
 
 The solar system is stylized. Mood uses a heuristic and BPM is approximate. Playlists and music persist within browser storage and can be lost if the browser clears that data. Browser support determines audio decoding, fullscreen and WebGL behavior. There is no microphone, video recording, account, streaming integration or cloud storage.
 
-[QA record](docs/QA.md) · [Third-party credits](docs/CREDITS.md) · [Release checklist](docs/RELEASE.md)
+[Open CosmoBeats](https://cosmobeats.vercel.app/)
 
-Pending author review, license decision and approval for each public action.
+Original code is available under MIT. Music, branding, artwork and third-party material are excluded.

@@ -7,3 +7,15 @@ node_modules/
 dist/
 .env*
 *.log
+
+*.mp3
+*.m4a
+*.wav
+*.aac
+*.flac
+*.opus
+*.ogg
+*.aiff
+*.mp4
+*.webm
+CosmoBeats-playlist*.json

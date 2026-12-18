@@ -1,4 +1,4 @@
-import {tone} from './tone.mjs'
+import { tone } from './tone.mjs'
 import { chromium } from 'playwright-core'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -6,6 +6,7 @@ const url = process.env.CB_URL || 'http://127.0.0.1:4186'
 const browser = await chromium.launch({
   channel: process.env.CB_BROWSER || 'chrome',
   headless: true,
+  args: process.env.CB_SILENT ? ['--disable-audio-output'] : [],
   ...(process.env.CB_EXECUTABLE ? { executablePath: process.env.CB_EXECUTABLE } : {}),
 })
 const errors = []

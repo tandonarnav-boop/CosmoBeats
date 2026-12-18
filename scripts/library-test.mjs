@@ -16,6 +16,7 @@ async function launch() {
     browser = await chromium.launch({
       executablePath: process.env.CB_EXECUTABLE,
       headless: true,
+      args: process.env.CB_SILENT ? ['--disable-audio-output'] : [],
       timeout: 15000,
     })
     ctx = await browser.newContext({ viewport })
@@ -24,6 +25,7 @@ async function launch() {
     ctx = await chromium.launchPersistentContext(root + '/profile', {
       channel: 'chrome',
       headless: true,
+      args: process.env.CB_SILENT ? ['--disable-audio-output'] : [],
       viewport,
       timeout: 15000,
     })
